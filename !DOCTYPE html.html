@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TikTok Donation Display</title>
+<style>
+  #donation {
+    font-size: 48px;
+    color: #ff0066;
+    font-weight: bold;
+    text-align: center;
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+  }
+</style>
+</head>
+<body>
+<div id="donation">+1 🌹</div>
+
+<script>
+  // ฟังก์ชันโชว์ข้อความโดเนท
+  function showDonation() {
+    const donationEl = document.getElementById('donation');
+    donationEl.style.display = 'block';
+    
+    let countdown = 4;
+    donationEl.innerText = `+1 🌹 (${countdown})`;
+
+    const interval = setInterval(() => {
+      countdown--;
+      donationEl.innerText = `+1 🌹 (${countdown})`;
+      if (countdown <= 0) {
+        clearInterval(interval);
+        donationEl.style.display = 'none';
+      }
+    }, 1000);
+  }
+
+  // ตัวอย่าง: เรียกโชว์ฟังก์ชันนี้เมื่อมีคนโดเนท
+  // ในระบบจริง คุณต้องเชื่อม API ของ TikTok Live
+  // ตอนนี้จำลองด้วย setTimeout
+  setTimeout(showDonation, 2000); // 2 วิหลังโหลดเพจ
+</script>
+</body>
+</html>
